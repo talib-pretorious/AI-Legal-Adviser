@@ -1,5 +1,3 @@
-# query_vectordb.py
-
 import os
 
 from dotenv import load_dotenv
@@ -9,10 +7,13 @@ from langchain_huggingface import HuggingFaceEmbeddings
 
 load_dotenv()
 
-persist_directory_name = os.getenv("PERSIST_DIRECTORY_NAME")
+# Get ChromaDB path from .env
+persist_directory_path = os.getenv("PERSIST_DIRECTORY_PATH")
 
-base_path = os.path.dirname(os.path.abspath(__file__))
-persist_directory_path = os.path.join(base_path, persist_directory_name)
+if not persist_directory_path:
+    raise EnvironmentError(
+        "PERSIST_DIRECTORY_PATH is not set in .env"
+    )
 
 
 query = "What is the IPC section for Theft?"
@@ -24,10 +25,6 @@ db = Chroma(
 )
 
 docs = db.similarity_search(query, k=3)
-
-# print(docs[0].page_content)
-# print(docs)
-
 
 
 result = []

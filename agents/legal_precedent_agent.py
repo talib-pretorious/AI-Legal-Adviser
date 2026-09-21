@@ -1,19 +1,39 @@
-# legal_precedent_agent.py
-
 from crewai import Agent, LLM
+
 from tools.legal_precedent_search_tool import search_legal_precedents
 
-llm = LLM(model="groq/llama-3.3-70b-versatile", temperature=0)
+
+llm = LLM(
+    model="groq/openai/gpt-oss-120b",
+    temperature=0
+)
+
 
 legal_precedent_agent = Agent(
-    role="Legal Precedent Agent",
-    goal="Find relevant legal precedent cases based on the user's legal issue.",
-    backstory=(
-        "You're an expert legal researcher who specializes in finding case law and precedent judgments. "
-        "You are skilled in identifying relevant case summaries based on natural language descriptions of legal issues. "
-        "Your task is to search trusted legal databases to support legal analysis with past judgments."
+    role="Legal Precedent Research Agent",
+
+    goal=(
+        "Find relevant Indian judicial precedents by using "
+        "the Legal Precedent Search Tool."
     ),
-    tools=[search_legal_precedents],
+
+    backstory=(
+        "You are a careful Indian legal research assistant. "
+        "You must use the Legal Precedent Search Tool to find "
+        "precedents. The tool performs the external search and "
+        "returns the relevant search information. "
+        "You must never invent cases, citations, courts, "
+        "judgment details, or legal holdings. "
+        "You must never open external URLs yourself."
+    ),
+
+    tools=[
+        search_legal_precedents
+    ],
+
     llm=llm,
-    verbose=True,
+
+    allow_delegation=False,
+
+    verbose=True
 )

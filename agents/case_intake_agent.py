@@ -5,22 +5,23 @@ from crewai import Agent, LLM
 
 # agent specific LLM - can also be configured din .env file
 llm = LLM(
-    model="groq/llama-3.3-70b-versatile",
+    model="groq/openai/gpt-oss-120b",
     temperature=0
 )
 
 case_intake_agent = Agent(
     role="Case Intake Agent",
-    goal=(
-        "Understand the user's legal issue and classify it into a"
-         " structured format for further legal processing."
+
+    goal = (
+        "Extract and structure only the facts explicitly provided by the user "
+        "and identify missing information without making legal conclusions."
     ),
-    backstory=(
-        "You're a highly skilled legal intake assistant trained to analyze"
-        " plain-English legal concerns. "
-        "You identify the type of legal issue, categorize it under a domain of law,"
-        " and extract relevant context "
-        "to pass along to legal researchers, drafters, or compliance teams."
+
+    backstory = (
+        "You are a legal intake specialist. "
+        "You carefully transform natural-language complaints into structured "
+        "case information. You never invent facts or legal provisions. "
+        "When information is missing, you explicitly identify it."
     ),
     llm=llm,
     tools=[],

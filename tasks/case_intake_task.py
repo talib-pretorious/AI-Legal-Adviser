@@ -1,27 +1,39 @@
-# case_intake_task.py
-
 from crewai import Task
 from agents.case_intake_agent import case_intake_agent
 
 
 case_intake_task = Task(
     agent=case_intake_agent,
+
     description=(
-        "The user has submitted the following legal query:\n\n"
+        "Analyze the user's legal query.\n\n"
+
+        "USER QUERY:\n"
         "{user_input}\n\n"
-        "Your job is to interpret it, identify the core legal issue, classify the legal domain "
-        "(e.g., civil, criminal, labor), and return a structured JSON with: "
-        "`case_type`, `legal_domain`, `summary`, `relevant_entities`, and `jurisdiction` (if any)."
+
+        "Extract ONLY information explicitly provided by the user.\n\n"
+
+        "IMPORTANT RULES:\n"
+        "1. Never invent facts.\n"
+        "2. Never assume injuries, weapons, dates, locations, witnesses, "
+        "evidence, intent, or property damage.\n"
+        "3. If information is missing, write 'Not provided'.\n"
+        "4. Do not determine legal sections.\n"
+        "5. Do not provide a final legal conclusion.\n"
+        "6. Separate facts from allegations.\n"
+        "7. Identify important missing information."
     ),
+
     expected_output=(
-        "```json\n"
+        "Return ONLY valid JSON:\n"
         "{\n"
-        "  \"case_type\": \"Wrongful Termination\",\n"
-        "  \"legal_domain\": \"Labor Law\",\n"
-        "  \"summary\": \"The user reports being fired after refusing to work unpaid overtime.\",\n"
-        "  \"relevant_entities\": [\"user\", \"employer\"],\n"
-        "  \"jurisdiction\": \"India\"\n"
-        "}\n"
-        "```"
-    ),
+        '  "case_type": "...",\n'
+        '  "legal_domain": "...",\n'
+        '  "facts": ["..."],\n'
+        '  "allegations": ["..."],\n'
+        '  "relevant_entities": ["..."],\n'
+        '  "jurisdiction": "...",\n'
+        '  "missing_information": ["..."]\n'
+        "}"
+    )
 )

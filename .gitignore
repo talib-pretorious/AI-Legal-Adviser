@@ -4,3 +4,6 @@ __pycache__/
 .venv/
 .idea/
 chroma_vectordb/
+
+bns_vectordb/
+bns_vectordb/
